@@ -2,7 +2,7 @@
 
 Jogo da forca para o navegador, com cara de lousa escolar: 10 categorias, 3 níveis de dificuldade, pontuação por velocidade e ranking.
 
-**[▶ Jogar agora](LINK_DO_GITHUB_PAGES)**
+**[▶ Jogar agora](https://whoolv.github.io/forca-na-lousa/)**
 
 ![Tela do jogo](docs/jogo.png)
 
