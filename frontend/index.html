@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<title>Login - Jogo da Forca</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f0f0f0;
+    margin: 0; padding: 0;
+  }
+  .container {
+    max-width: 400px;
+    margin: 80px auto;
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px #ccc;
+    text-align: center;
+  }
+  input[type=text], input[type=password] {
+    width: 100%;
+    padding: 8px;
+    margin: 10px 0;
+    box-sizing: border-box;
+  }
+  button {
+    padding: 10px;
+    width: 100%;
+    cursor: pointer;
+  }
+  #msg {
+    margin-top: 15px;
+    font-weight: bold;
+  }
+  a {
+    display: block;
+    margin-top: 15px;
+    color: #333;
+    text-decoration: none;
+  }
+  a:hover {
+    text-decoration: underline;
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <h1>Login</h1>
+    <input type="text" id="username" placeholder="Usuário" />
+    <input type="password" id="password" placeholder="Senha" />
+    <button onclick="login()">Entrar</button>
+    <p id="msg"></p>
+    <a href="register.html">Não tem conta? Cadastre-se</a>
+  </div>
+
+<script>
+function login() {
+  const username = document.getElementById('username').value.trim();
+  const password = document.getElementById('password').value.trim();
+  const msg = document.getElementById('msg');
+
+  if (!username || !password) {
+    msg.style.color = 'red';
+    msg.textContent = 'Preencha todos os campos.';
+    return;
+  }
+
+  fetch('../backend/user.php', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({
+      action: 'login',
+      username,
+      password
+    })
+  })
+  .then(res => res.json())
+  .then(data => {
+    if (data.error) {
+      msg.style.color = 'red';
+      msg.textContent = data.error;
+    } else {
+      msg.style.color = 'green';
+      msg.textContent = 'Login realizado! Redirecionando...';
+      localStorage.setItem('user', JSON.stringify(data.user));
+      setTimeout(() => {
+        window.location.href = 'game.html';
+      }, 1500);
+    }
+  })
+  .catch(() => {
+    msg.style.color = 'red';
+    msg.textContent = 'Erro na conexão.';
+  });
+}
+</script>
+</body>
+</html>
