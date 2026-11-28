@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Forca na Lousa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/estilo.css" />
+</head>
+<body>
+  <main class="lousa">
+
+    <!-- ============ INÍCIO ============ -->
+    <section id="tela-inicio" class="tela ativa">
+      <h1 class="titulo">Forca <span>na lousa</span></h1>
+      <p class="subtitulo">10 palavras por partida. Acerte rápido e com poucos erros para fazer mais pontos.</p>
+
+      <form id="form-inicio" class="cartao" autocomplete="off">
+        <label class="campo">
+          <span class="rotulo">Seu nome</span>
+          <input id="nome" type="text" maxlength="20" placeholder="Como quer aparecer no ranking?" required />        </label>
+
+        <fieldset class="campo">
+          <legend class="rotulo">Categoria</legend>
+          <div id="opcoes-categoria" class="chips"></div>
+        </fieldset>
+
+        <fieldset class="campo">
+          <legend class="rotulo">Dificuldade</legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="dificuldade" value="facil" /><span>Fácil<small>8 chances · dica aberta</small></span></label>
+            <label class="chip"><input type="radio" name="dificuldade" value="normal" /><span>Normal<small>6 chances · dica custa 1</small></span></label>
+            <label class="chip"><input type="radio" name="dificuldade" value="dificil" /><span>Difícil<small>4 chances · sem dica</small></span></label>
+          </div>
+        </fieldset>
+
+        <button type="submit" class="botao principal">Começar partida</button>
+        <button type="button" class="botao link" data-ir="ranking">Ver ranking</button>
+      </form>
+    </section>
+
+    <!-- ============ JOGO ============ -->
+    <section id="tela-jogo" class="tela">
+      <header class="placar">
+        <div><span class="rotulo">Palavra</span><strong id="hud-rodada">1/10</strong></div>
+        <div><span class="rotulo">Pontos</span><strong id="hud-pontos">0</strong></div>
+        <div><span class="rotulo">Tempo</span><strong id="hud-tempo">0,0s</strong></div>
+        <div><span class="rotulo">Chances</span><strong id="hud-chances" class="chances"></strong></div>
+      </header>
+
+      <div class="area-jogo">
+        <svg id="forca" viewBox="0 0 200 230" aria-label="Desenho da forca">
+          <g class="estrutura">
+            <path d="M15 220 H185" />
+            <path d="M50 220 V18" />
+            <path d="M50 18 H130" />
+            <path d="M50 50 L82 18" />
+            <path d="M130 18 V44" />
+          </g>
+          <g class="boneco">
+            <circle class="parte" cx="130" cy="62" r="18" pathLength="1" />
+            <path class="parte" d="M130 80 V145" pathLength="1" />
+            <path class="parte" d="M130 98 L104 126" pathLength="1" />
+            <path class="parte" d="M130 98 L156 126" pathLength="1" />
+            <path class="parte" d="M130 145 L108 190" pathLength="1" />
+            <path class="parte" d="M130 145 L152 190" pathLength="1" />
+          </g>
+          <g class="rosto rosto-triste">
+            <path d="M121 55 l6 6 M127 55 l-6 6 M133 55 l6 6 M139 55 l-6 6" />
+            <path d="M122 73 q8 -7 16 0" />
+          </g>
+          <g class="rosto rosto-feliz">
+            <circle cx="124" cy="58" r="1.8" />
+            <circle cx="136" cy="58" r="1.8" />
+            <path d="M121 66 q9 9 18 0" />
+          </g>
+        </svg>
+
+        <div class="lado">
+          <p id="categoria-atual" class="categoria"></p>
+          <div id="palavra" class="palavra" aria-live="polite"></div>
+          <div id="area-dica" class="dica"></div>
+          <p id="aviso" class="aviso" role="status"></p>
+        </div>
+      </div>
+
+      <div id="teclado" class="teclado" aria-label="Teclado"></div>
+
+      <div class="rodape-jogo">
+        <button type="button" id="btn-desistir" class="botao link">Desistir da partida</button>
+      </div>
+
+      <!-- Resultado da rodada -->
+      <div id="resultado-rodada" class="sobreposicao" hidden>
+        <div class="cartao resultado">
+          <h2 id="rr-titulo"></h2>
+          <p id="rr-palavra" class="rr-palavra"></p>
+          <p id="rr-detalhe"></p>
+          <button type="button" id="rr-botao" class="botao principal"></button>
+          <p class="atalho">ou aperte Enter</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FIM ============ -->
+    <section id="tela-fim" class="tela">
+      <h1 class="titulo">Fim de partida</h1>
+      <div class="cartao fim">
+        <p class="fim-pontos"><strong id="fim-pontos">0</strong> pontos</p>
+        <div class="fim-stats">
+          <div><span class="rotulo">Acertos</span><strong id="fim-acertos">0/10</strong></div>
+          <div><span class="rotulo">Tempo total</span><strong id="fim-tempo">0s</strong></div>
+          <div><span class="rotulo">Posição</span><strong id="fim-posicao">—</strong></div>
+        </div>
+        <ul id="fim-lista" class="fim-lista"></ul>
+        <button type="button" class="botao principal" data-ir="jogar-de-novo">Jogar de novo</button>
+        <button type="button" class="botao" data-ir="ranking">Ver ranking</button>
+        <button type="button" class="botao link" data-ir="inicio">Mudar categoria ou dificuldade</button>
+      </div>
+    </section>
+
+    <!-- ============ RANKING ============ -->
+    <section id="tela-ranking" class="tela">
+      <h1 class="titulo">Ranking</h1>
+      <div class="cartao">
+        <div id="abas-ranking" class="abas" role="tablist">
+          <button type="button" role="tab" data-dif="facil">Fácil</button>
+          <button type="button" role="tab" data-dif="normal">Normal</button>
+          <button type="button" role="tab" data-dif="dificil">Difícil</button>
+        </div>
+        <ol id="lista-ranking" class="ranking"></ol>
+        <button type="button" class="botao principal" data-ir="inicio">Voltar</button>
+        <button type="button" id="btn-limpar-ranking" class="botao link">Limpar ranking</button>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="js/palavras.js"></script>
+  <script src="js/jogo.js"></script>
+</body>
+</html>
